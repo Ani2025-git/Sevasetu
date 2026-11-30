@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { schemeService } from '../services/api';
 import ExternalRedirectModal from '../components/ExternalRedirectModal';
+import SevaSetuLoader from '../components/SevaSetuLoader';
 import { FALLBACK_SCHEMES } from '../data/fallbackSchemes';
 
 const SchemeDetailsPage = () => {
@@ -149,17 +150,13 @@ const SchemeDetailsPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F5F7FA] py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto space-y-6 animate-pulse">
-          <div className="h-6 bg-slate-200 rounded w-48" />
-          <div className="bg-white rounded-2xl p-8 space-y-4 border border-slate-200">
-            <div className="h-8 bg-slate-200 rounded w-3/4" />
-            <div className="h-4 bg-slate-200 rounded w-1/2" />
-            <div className="space-y-2 pt-4">
-              <div className="h-4 bg-slate-200 rounded w-full" />
-              <div className="h-4 bg-slate-200 rounded w-5/6" />
-            </div>
-          </div>
+      <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center py-20 px-4">
+        <div className="bg-white/80 backdrop-blur-xs rounded-3xl border border-slate-200 p-8 max-w-lg w-full shadow-sm">
+          <SevaSetuLoader
+            size="lg"
+            message="Loading Scheme Guidelines..."
+            submessage="Verifying eligibility criteria, benefit calculation, and application steps"
+          />
         </div>
       </div>
     );

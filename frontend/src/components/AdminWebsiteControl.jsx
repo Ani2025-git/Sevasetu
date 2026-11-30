@@ -18,6 +18,19 @@ import {
 } from 'lucide-react';
 import { adminService } from '../services/api';
 import { useWebsiteStatus } from '../context/WebsiteStatusContext';
+import SevaSetuLoader from './SevaSetuLoader';
+
+const DEFAULT_TITLES = {
+  en: "We'll Be Back Soon",
+  bn: "আমরা শীঘ্রই ফিরে আসব",
+  hi: "हम जल्द ही वापस आएंगे"
+};
+
+const DEFAULT_MESSAGES = {
+  en: "Seva Setu is temporarily unavailable while we carry out maintenance. Please visit again soon.",
+  bn: "সেবা সেতু প্ল্যাটফর্মটি সাময়িকভাবে রক্ষণাবেক্ষণের অধীনে রয়েছে। অনুগ্রহ করে শীঘ্রই আবার পরিদর্শন করুন।",
+  hi: "सेवा सेतु प्लेटफॉर्म अस्थायी रूप से रखरखाव के अधीन है। कृपया जल्द ही पुनः पधारें।"
+};
 
 const AdminWebsiteControl = () => {
   const { isMaintenanceMode, maintenanceData, refreshStatus, setDirectStatus } = useWebsiteStatus();
@@ -68,12 +81,12 @@ const AdminWebsiteControl = () => {
         const data = res.data.settings;
         setFormData({
           is_maintenance_mode: Boolean(data.is_maintenance_mode),
-          maintenance_title_en: data.maintenance_title_en || '',
-          maintenance_title_bn: data.maintenance_title_bn || '',
-          maintenance_title_hi: data.maintenance_title_hi || '',
-          maintenance_message_en: data.maintenance_message_en || '',
-          maintenance_message_bn: data.maintenance_message_bn || '',
-          maintenance_message_hi: data.maintenance_message_hi || '',
+          maintenance_title_en: data.maintenance_title_en || data.titles?.en || DEFAULT_TITLES.en,
+          maintenance_title_bn: data.maintenance_title_bn || data.titles?.bn || DEFAULT_TITLES.bn,
+          maintenance_title_hi: data.maintenance_title_hi || data.titles?.hi || DEFAULT_TITLES.hi,
+          maintenance_message_en: data.maintenance_message_en || data.messages?.en || DEFAULT_MESSAGES.en,
+          maintenance_message_bn: data.maintenance_message_bn || data.messages?.bn || DEFAULT_MESSAGES.bn,
+          maintenance_message_hi: data.maintenance_message_hi || data.messages?.hi || DEFAULT_MESSAGES.hi,
           estimated_reopening_at: data.estimated_reopening_at
             ? new Date(data.estimated_reopening_at).toISOString().slice(0, 16)
             : '',
@@ -213,8 +226,10 @@ const AdminWebsiteControl = () => {
       console.error('Error changing website status:', err);
       if (err.response?.status === 404) {
         setError('Backend deployment pending: Render has not yet deployed the new website-settings endpoints. Please go to dashboard.render.com and trigger "Manual Deploy -> Deploy latest commit".');
+      } else if (err.response?.status === 401) {
+        setError('Session expired: Please log in again to manage website availability.');
       } else {
-        setError(err.response?.data?.message || 'Failed to change website status.');
+        setError(err.response?.data?.message || err.message || 'Failed to change website status. Please check backend connection.');
       }
     } finally {
       setSaving(false);
@@ -223,11 +238,12 @@ const AdminWebsiteControl = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center p-12">
-        <RefreshCw className="w-8 h-8 text-[#173B72] animate-spin" />
-        <span className="ml-3 text-sm font-semibold text-slate-600">
-          Loading website availability control...
-        </span>
+      <div className="flex items-center justify-center p-12 bg-white rounded-2xl border border-slate-200">
+        <SevaSetuLoader
+          size="md"
+          message="Loading Website Availability Controls..."
+          submessage="Retrieving public gate status, maintenance triggers, and audit logs"
+        />
       </div>
     );
   }

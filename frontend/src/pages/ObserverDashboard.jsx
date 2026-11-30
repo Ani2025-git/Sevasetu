@@ -14,6 +14,7 @@ import {
 import { observerService, publicService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import QueueBadge from '../components/QueueBadge';
+import SevaSetuLoader from '../components/SevaSetuLoader';
 
 const ObserverDashboard = () => {
   const { user } = useAuth();
@@ -50,6 +51,20 @@ const ObserverDashboard = () => {
   useEffect(() => {
     loadData();
   }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center p-4">
+        <div className="bg-white/80 backdrop-blur-xs rounded-3xl border border-slate-200 p-8 max-w-lg w-full shadow-sm">
+          <SevaSetuLoader
+            size="lg"
+            message="Loading Field Observer Workspace..."
+            submessage="Connecting to assigned Bangla Sahayata Kendras & queue observation log"
+          />
+        </div>
+      </div>
+    );
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();

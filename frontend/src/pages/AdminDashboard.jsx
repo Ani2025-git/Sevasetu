@@ -44,6 +44,7 @@ import { useAuth } from '../context/AuthContext';
 import QueueBadge from '../components/QueueBadge';
 import ConfirmModal from '../components/ConfirmModal';
 import AdminSchemeManager from '../components/AdminSchemeManager';
+import SevaSetuLoader from '../components/SevaSetuLoader';
 
 const AdminDashboard = () => {
   const { user, logout } = useAuth();
@@ -131,6 +132,20 @@ const AdminDashboard = () => {
   useEffect(() => {
     loadAllData();
   }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center p-4">
+        <div className="bg-white/80 backdrop-blur-xs rounded-3xl border border-slate-200 p-8 max-w-lg w-full shadow-sm">
+          <SevaSetuLoader
+            size="lg"
+            message="Loading Operations & Governance Portal..."
+            submessage="Connecting to West Bengal Administration Systems & Audit Engine"
+          />
+        </div>
+      </div>
+    );
+  }
 
   // ----------------- ACTION HANDLERS -----------------
 

@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ---
 
 ## [Unreleased]
+### Added
+- **Official Seva Setu Brand Logo Motion Loader (`SevaSetuLoader.jsx`):**
+  - Integrated branded loading motion component with the official high-resolution Seva Setu logo (`/assets/brand/seva-setu-logo.png`).
+  - Added CSS keyframe animations in `frontend/src/index.css`: `@keyframes sevasetu-float` (smooth breathing/floating logo animation), `@keyframes sevasetu-pulse-glow` (ambient radial glowing halo), `@keyframes sevasetu-ripple` (staggered saffron and digital blue concentric expanding ripple waves), `@keyframes sevasetu-shimmer` (gradient sweep progress indicator), and `@keyframes sevasetu-spin-slow` (slow dashed orbit ring).
+  - Integrated `SevaSetuLoader` across all key views: `App.jsx` protected route guards (`AdminRoute`, `ObserverRoute`, `CitizenRoute`), `SchemesPage.jsx`, `SchemeDetailsPage.jsx`, `ServicesPage.jsx`, `ServiceDetailsPage.jsx`, `CentreDetailsPage.jsx`, `AdminDashboard.jsx`, `ObserverDashboard.jsx`, and `CitizenDashboard.jsx`.
+
+### Fixed
+- **Website Availability Control Status Toggle (`AdminWebsiteControl.jsx`, `website_setting.py`):**
+  - Resolved `Failed to change website status` error on Admin Dashboard by adding flat model properties (`maintenance_title_en`, `maintenance_message_en`, etc.) in `WebsiteSettings.to_dict()` and non-empty validation in `admin.py` to prevent blank strings from overwriting defaults.
+  - Added robust default multilingual titles and messages in `AdminWebsiteControl.jsx` and detailed error notifications for expired sessions or network interruptions.
+- **Schemes Directory Zero-Downtime Resilience (`SchemesPage.jsx`):**
+  - Replaced generic 6-box skeleton and empty "0 Verified Schemes" error box with the branded motion loader and seamless offline fallback to `FALLBACK_SCHEMES` during Render cold starts.
 ### Fixed
 - **BSK Centre Page Crash & Resilience (`CentreDetailsPage.jsx`):**
   - Fixed missing `ChevronRight` import that triggered fatal `ReferenceError: ChevronRight is not defined` when rendering available centre services.

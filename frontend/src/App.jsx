@@ -23,16 +23,13 @@ import ObserverDashboard from './pages/ObserverDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import DisclaimerPage from './pages/DisclaimerPage';
 import MaintenancePage from './pages/MaintenancePage';
+import SevaSetuLoader from './components/SevaSetuLoader';
 
 // Protected Route Helpers
 const AdminRoute = ({ children }) => {
   const { user, loading, isAdmin } = useAuth();
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-navy-900 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <SevaSetuLoader fullScreen={true} size="lg" message="Verifying Administrative Access..." />;
   }
   if (!user || !isAdmin) {
     return <Navigate to="/login" replace />;
@@ -43,11 +40,7 @@ const AdminRoute = ({ children }) => {
 const ObserverRoute = ({ children }) => {
   const { user, loading, isObserver } = useAuth();
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <SevaSetuLoader fullScreen={true} size="lg" message="Verifying Field Observer Credentials..." />;
   }
   if (!user || !isObserver) {
     return <Navigate to="/login" replace />;
@@ -58,11 +51,7 @@ const ObserverRoute = ({ children }) => {
 const CitizenRoute = ({ children }) => {
   const { user, loading } = useAuth();
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <SevaSetuLoader fullScreen={true} size="lg" message="Accessing Your Citizen Space..." />;
   }
   if (!user) {
     return <Navigate to="/login" replace />;

@@ -24,6 +24,7 @@ import {
   Settings
 } from 'lucide-react';
 import ExternalRedirectModal from '../components/ExternalRedirectModal';
+import SevaSetuLoader from '../components/SevaSetuLoader';
 
 const CitizenDashboard = () => {
   const { user } = useAuth();
@@ -251,10 +252,12 @@ const CitizenDashboard = () => {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {[1, 2].map((i) => (
-                <div key={i} className="h-44 bg-slate-100 rounded-xl animate-pulse" />
-              ))}
+            <div className="py-8 bg-white/70 rounded-2xl border border-slate-200">
+              <SevaSetuLoader
+                size="md"
+                message="Loading Saved Services..."
+                submessage="Retrieving your bookmarked certificates and offline preparation checklists"
+              />
             </div>
           ) : savedServices.length === 0 ? (
             <div className="bg-white rounded-xl border border-dashed border-slate-300 p-12 text-center space-y-4">

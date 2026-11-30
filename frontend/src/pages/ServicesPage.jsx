@@ -21,6 +21,7 @@ import {
 import { publicService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import ExternalRedirectModal from '../components/ExternalRedirectModal';
+import SevaSetuLoader from '../components/SevaSetuLoader';
 
 const ServicesPage = () => {
   const { isAuthenticated } = useAuth();
@@ -197,10 +198,12 @@ const ServicesPage = () => {
 
       {/* Services Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="h-64 bg-slate-100 rounded-xl animate-pulse" />
-          ))}
+        <div className="py-12 bg-white/60 rounded-3xl border border-slate-200/80 backdrop-blur-xs">
+          <SevaSetuLoader
+            size="lg"
+            message="Loading Government Certificate Services..."
+            submessage="Connecting to West Bengal Department Database & verified official checklists"
+          />
         </div>
       ) : filteredServices.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-xl border border-dashed border-slate-300 space-y-4">

@@ -58,27 +58,67 @@ class WebsiteSettings(db.Model):
             except Exception:
                 db.session.rollback()
                 settings = cls.query.first()
+        else:
+            # Ensure empty messages/titles are backfilled with sensible defaults
+            changed = False
+            if not settings.maintenance_title_en:
+                settings.maintenance_title_en = "We'll Be Back Soon"
+                changed = True
+            if not settings.maintenance_title_bn:
+                settings.maintenance_title_bn = "আমরা শীঘ্রই ফিরে আসব"
+                changed = True
+            if not settings.maintenance_title_hi:
+                settings.maintenance_title_hi = "हम जल्द ही वापस आएंगे"
+                changed = True
+            if not settings.maintenance_message_en:
+                settings.maintenance_message_en = "Seva Setu is temporarily unavailable while we carry out maintenance. Please visit again soon."
+                changed = True
+            if not settings.maintenance_message_bn:
+                settings.maintenance_message_bn = "সেবা সেতু প্ল্যাটফর্মটি সাময়িকভাবে রক্ষণাবেক্ষণের অধীনে রয়েছে। অনুগ্রহ করে শীঘ্রই আবার পরিদর্শন করুন।"
+                changed = True
+            if not settings.maintenance_message_hi:
+                settings.maintenance_message_hi = "सेवा सेतु प्लेटफॉर्म अस्थायी रूप से रखरखाव के अधीन है। कृपया जल्द ही पुनः पधारें।"
+                changed = True
+            if changed:
+                try:
+                    db.session.commit()
+                except Exception:
+                    db.session.rollback()
         return settings
 
     def to_dict(self):
+        title_en = self.maintenance_title_en or "We'll Be Back Soon"
+        title_bn = self.maintenance_title_bn or "আমরা শীঘ্রই ফিরে আসব"
+        title_hi = self.maintenance_title_hi or "हम जल्द ही वापस आएंगे"
+        
+        msg_en = self.maintenance_message_en or "Seva Setu is temporarily unavailable while we carry out maintenance. Please visit again soon."
+        msg_bn = self.maintenance_message_bn or "সেবা সেতু প্ল্যাটফর্মটি সাময়িকভাবে রক্ষণাবেক্ষণের অধীনে রয়েছে। অনুগ্রহ করে শীঘ্রই আবার পরিদর্শন করুন।"
+        msg_hi = self.maintenance_message_hi or "सेवा सेतु प्लेटफॉर्म अस्थायी रूप से रखरखाव के अधीन है। कृपया जल्द ही पुनः पधारें।"
+
         return {
             'id': self.id,
             'is_maintenance_mode': self.is_maintenance_mode,
             'status': 'OFFLINE' if self.is_maintenance_mode else 'ONLINE',
             'titles': {
-                'en': self.maintenance_title_en or "We'll Be Back Soon",
-                'bn': self.maintenance_title_bn or "আমরা শীঘ্রই ফিরে আসব",
-                'hi': self.maintenance_title_hi or "हम जल्द ही वापस आएंगे",
+                'en': title_en,
+                'bn': title_bn,
+                'hi': title_hi,
             },
             'messages': {
-                'en': self.maintenance_message_en,
-                'bn': self.maintenance_message_bn,
-                'hi': self.maintenance_message_hi,
+                'en': msg_en,
+                'bn': msg_bn,
+                'hi': msg_hi,
             },
+            'maintenance_title_en': title_en,
+            'maintenance_title_bn': title_bn,
+            'maintenance_title_hi': title_hi,
+            'maintenance_message_en': msg_en,
+            'maintenance_message_bn': msg_bn,
+            'maintenance_message_hi': msg_hi,
             'estimated_reopening_at': self.estimated_reopening_at.isoformat() if self.estimated_reopening_at else None,
             'support_contact_email': self.support_contact_email or 'support@sevasetu.org',
             'updated_by': self.updated_by,
-            'updated_by_name': self.updater.name if self.updater else 'System Administrator',
+            'updated_by_name': self.updater.name if self.updater else 'Platform Administrator',
             'updated_at': self.updated_at.isoformat() if self.updated_at else None
         }
 

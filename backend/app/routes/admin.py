@@ -1014,26 +1014,26 @@ def update_website_settings():
 
     prev_status = 'OFFLINE' if settings.is_maintenance_mode else 'ONLINE'
     
-    # Update fields if provided
+    # Update fields if provided with non-empty validation
     if 'is_maintenance_mode' in data:
         settings.is_maintenance_mode = bool(data['is_maintenance_mode'])
 
-    if 'maintenance_title_en' in data:
-        settings.maintenance_title_en = sanitize_text(data['maintenance_title_en'])
-    if 'maintenance_title_bn' in data:
-        settings.maintenance_title_bn = sanitize_text(data['maintenance_title_bn'])
-    if 'maintenance_title_hi' in data:
-        settings.maintenance_title_hi = sanitize_text(data['maintenance_title_hi'])
+    if data.get('maintenance_title_en', '').strip():
+        settings.maintenance_title_en = sanitize_text(data['maintenance_title_en']).strip()
+    if data.get('maintenance_title_bn', '').strip():
+        settings.maintenance_title_bn = sanitize_text(data['maintenance_title_bn']).strip()
+    if data.get('maintenance_title_hi', '').strip():
+        settings.maintenance_title_hi = sanitize_text(data['maintenance_title_hi']).strip()
 
-    if 'maintenance_message_en' in data:
-        settings.maintenance_message_en = sanitize_text(data['maintenance_message_en'])
-    if 'maintenance_message_bn' in data:
-        settings.maintenance_message_bn = sanitize_text(data['maintenance_message_bn'])
-    if 'maintenance_message_hi' in data:
-        settings.maintenance_message_hi = sanitize_text(data['maintenance_message_hi'])
+    if data.get('maintenance_message_en', '').strip():
+        settings.maintenance_message_en = sanitize_text(data['maintenance_message_en']).strip()
+    if data.get('maintenance_message_bn', '').strip():
+        settings.maintenance_message_bn = sanitize_text(data['maintenance_message_bn']).strip()
+    if data.get('maintenance_message_hi', '').strip():
+        settings.maintenance_message_hi = sanitize_text(data['maintenance_message_hi']).strip()
 
-    if 'support_contact_email' in data:
-        settings.support_contact_email = sanitize_text(data['support_contact_email'])
+    if data.get('support_contact_email', '').strip():
+        settings.support_contact_email = sanitize_text(data['support_contact_email']).strip()
 
     if 'estimated_reopening_at' in data:
         val = data['estimated_reopening_at']

@@ -23,6 +23,7 @@ import {
   Eye
 } from 'lucide-react';
 import { publicService } from '../services/api';
+import SevaSetuLoader from '../components/SevaSetuLoader';
 import ExternalRedirectModal from '../components/ExternalRedirectModal';
 import { FALLBACK_CENTRES, FALLBACK_CENTRE_SERVICES } from '../data/fallbackCentres';
 
@@ -143,11 +144,14 @@ const CentreDetailsPage = ({ onOpenObservationModal }) => {
 
   if (loading && !selectedCentre) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-20 text-center space-y-3">
-        <div className="w-10 h-10 border-4 border-[#2878C8] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
-          Loading Bangla Sahayata Kendra Details...
-        </p>
+      <div className="max-w-7xl mx-auto px-4 py-20 flex items-center justify-center">
+        <div className="bg-white/80 backdrop-blur-xs rounded-3xl border border-slate-200 p-8 max-w-lg w-full shadow-sm">
+          <SevaSetuLoader
+            size="md"
+            message="Locating Bangla Sahayata Kendras..."
+            submessage="Connecting to West Bengal BSK public registry & operational schedules"
+          />
+        </div>
       </div>
     );
   }

@@ -26,6 +26,7 @@ import {
 import { publicService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import ExternalRedirectModal from '../components/ExternalRedirectModal';
+import SevaSetuLoader from '../components/SevaSetuLoader';
 
 const ServiceDetailsPage = () => {
   const { id } = useParams();
@@ -161,14 +162,13 @@ const ServiceDetailsPage = () => {
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto px-4 py-12">
-        <div className="space-y-6 animate-pulse">
-          <div className="h-6 w-32 bg-slate-200 rounded" />
-          <div className="h-44 bg-slate-200 rounded-xl" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 h-96 bg-slate-200 rounded-xl" />
-            <div className="h-96 bg-slate-200 rounded-xl" />
-          </div>
+      <div className="max-w-6xl mx-auto px-4 py-20 flex items-center justify-center">
+        <div className="bg-white/80 backdrop-blur-xs rounded-3xl border border-slate-200 p-8 max-w-lg w-full shadow-sm">
+          <SevaSetuLoader
+            size="lg"
+            message="Loading Service Details & Requirements..."
+            submessage="Retrieving official eligibility criteria, fee structures, and document checklists"
+          />
         </div>
       </div>
     );

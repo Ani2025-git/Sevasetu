@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { schemeService } from '../services/api';
 import ExternalRedirectModal from '../components/ExternalRedirectModal';
+import SevaSetuLoader from '../components/SevaSetuLoader';
 import { FALLBACK_SCHEMES } from '../data/fallbackSchemes';
 
 const SCHEME_CATEGORIES = [
@@ -371,29 +372,14 @@ const SchemesPage = () => {
 
       {/* 4. MAIN SCHEMES GRID & LISTINGS */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-6">
-        {/* Loading Skeleton */}
+        {/* Branded Seva Setu Motion Loader */}
         {loading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 animate-pulse shadow-2xs"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="h-5 bg-slate-200 rounded w-28" />
-                  <div className="h-4 bg-slate-200 rounded w-20" />
-                </div>
-                <div className="h-6 bg-slate-200 rounded w-3/4" />
-                <div className="space-y-2">
-                  <div className="h-3.5 bg-slate-200 rounded w-full" />
-                  <div className="h-3.5 bg-slate-200 rounded w-5/6" />
-                </div>
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <div className="h-8 bg-slate-200 rounded w-24" />
-                  <div className="h-8 bg-slate-200 rounded w-24" />
-                </div>
-              </div>
-            ))}
+          <div className="py-12 bg-white/60 rounded-3xl border border-slate-200/80 backdrop-blur-xs">
+            <SevaSetuLoader
+              size="lg"
+              message="Loading Verified Government Schemes..."
+              submessage="Connecting to West Bengal Department Database & verified eligibility rules"
+            />
           </div>
         )}
 
