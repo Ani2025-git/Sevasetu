@@ -39,7 +39,7 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/centre" className="text-slate-600 hover:text-[#2878C8] transition-colors">
+                <Link to="/bsk-centres" className="text-slate-600 hover:text-[#2878C8] transition-colors">
                   BSK Centres
                 </Link>
               </li>

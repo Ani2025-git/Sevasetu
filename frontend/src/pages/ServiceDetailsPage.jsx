@@ -380,7 +380,7 @@ const ServiceDetailsPage = () => {
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
-                to="/centre"
+                to="/bsk-centres"
                 className="inline-flex items-center gap-2 bg-surface hover:bg-slate-200 text-navy border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5 text-saffron" />

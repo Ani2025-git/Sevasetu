@@ -614,7 +614,7 @@ const HomePage = () => {
 
             <div className="pt-3">
               <Link
-                to="/centre"
+                to="/bsk-centres"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#173B72] hover:bg-[#2878C8] text-white font-medium text-sm transition-colors shadow-xs"
               >
                 <span>Explore BSK Centres</span>

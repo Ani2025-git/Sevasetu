@@ -135,7 +135,16 @@ const Navbar = () => {
               <span>{t('schemes', 'Schemes')}</span>
             </span>
           </NavLink>
-          <NavLink to="/centre" className={desktopNavLinkClass}>
+          <NavLink
+            to="/bsk-centres"
+            className={({ isActive }) =>
+              `text-xs lg:text-sm font-medium transition-colors px-2 lg:px-3 py-1.5 lg:py-2 rounded-lg whitespace-nowrap ${
+                isActive || location.pathname === '/centre' || location.pathname === '/centres'
+                  ? 'text-[#173B72] font-semibold bg-[#EAF2FC]'
+                  : 'text-[#263445] hover:text-[#173B72] hover:bg-slate-100'
+              }`
+            }
+          >
             {t('centres', 'BSK Centres')}
           </NavLink>
           <NavLink to="/disclaimer" className={desktopNavLinkClass}>
@@ -383,7 +392,17 @@ const Navbar = () => {
               <ChevronRight className="w-4 h-4 text-slate-400" />
             </NavLink>
 
-            <NavLink to="/centre" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>
+            <NavLink
+              to="/bsk-centres"
+              onClick={() => setMobileMenuOpen(false)}
+              className={({ isActive }) =>
+                `w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all min-h-[48px] ${
+                  isActive || location.pathname === '/centre' || location.pathname === '/centres'
+                    ? 'bg-[#EAF2FC] text-[#173B72] shadow-2xs'
+                    : 'text-slate-700 hover:text-[#173B72] hover:bg-slate-50'
+                }`
+              }
+            >
               <span>{t('centres', 'BSK Centres')}</span>
               <ChevronRight className="w-4 h-4 text-slate-400" />
             </NavLink>

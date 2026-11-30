@@ -130,8 +130,14 @@ function MainLayout() {
             path="/centre"
             element={<CentreDetailsPage onOpenObservationModal={() => setIsObservationModalOpen(true)} />}
           />
-          <Route path="/bsk-centres" element={<Navigate to="/centre" replace />} />
-          <Route path="/centres" element={<Navigate to="/centre" replace />} />
+          <Route
+            path="/bsk-centres"
+            element={<CentreDetailsPage onOpenObservationModal={() => setIsObservationModalOpen(true)} />}
+          />
+          <Route
+            path="/centres"
+            element={<CentreDetailsPage onOpenObservationModal={() => setIsObservationModalOpen(true)} />}
+          />
           <Route path="/about" element={<Navigate to="/disclaimer" replace />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/:id" element={<ServiceDetailsPage />} />
@@ -184,8 +190,9 @@ function MainLayout() {
         isOpen={isObservationModalOpen}
         onClose={() => setIsObservationModalOpen(false)}
         centres={[
-          { id: 1, name: 'Bangla Sahayata Kendra — Alipore SDO Office', district: 'South 24 Parganas' },
-          { id: 2, name: 'Bangla Sahayata Kendra — Salt Lake BDO Office', district: 'North 24 Parganas' },
+          { id: 1, name: 'Bangla Sahayata Kendra — Bhangar I BDO Office', district: 'South 24 Parganas' },
+          { id: 2, name: 'Bangla Sahayata Kendra — Barasat I Municipality', district: 'North 24 Parganas' },
+          { id: 3, name: 'Bangla Sahayata Kendra — Alipore SDO Office', district: 'South 24 Parganas' },
         ]}
       />
     </div>

@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ---
 
 ## [Unreleased]
+### Fixed
+- **BSK Centre Page Crash & Resilience (`CentreDetailsPage.jsx`):**
+  - Fixed missing `ChevronRight` import that triggered fatal `ReferenceError: ChevronRight is not defined` when rendering available centre services.
+  - Corrected model field mapping discrepancies: `opening_hours` (formerly misidentified as `operating_hours`), `weekly_holidays` (formerly `holidays`), and rendered `contact_details` helpline.
+  - Added zero-downtime offline cache `FALLBACK_CENTRES` in `frontend/src/data/fallbackCentres.js` to ensure BSK centres load seamlessly even during Render cold starts.
+  - Added live search bar and district filter dropdown for browsing centres across districts.
+  - Added `ExternalRedirectModal` integration when clicking the official BSK portal link (`bsk.wb.gov.in`).
+  - Added direct routing for `/bsk-centres`, `/centres`, and `/centre` in `App.jsx` and updated navigation active highlights.
+
 ### Added
 - Complete comprehensive GitHub Documentation System:
   - `docs/ARCHITECTURE.md` (System topology, Mermaid diagrams, frontend & backend architecture).

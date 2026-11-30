@@ -160,7 +160,7 @@ const CitizenDashboard = () => {
               <span>Browse All Services</span>
             </Link>
             <Link
-              to="/centre"
+              to="/bsk-centres"
               className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors border border-white/20"
             >
               <MapPin className="w-4 h-4 text-saffron" />
